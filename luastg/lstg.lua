@@ -231,12 +231,6 @@ M.LoadTrueTypeFont = ResourceManager.LoadTrueTypeFont
 M.LoadTrueTypeFontAsync = ResourceManager.LoadTrueTypeFontAsync
 M.CacheTTFString = ResourceManager.CacheTTFString
 
-M.LoadSound = ResourceManager.LoadSound
-M.LoadSoundAsync = ResourceManager.LoadSoundAsync
-
-M.LoadMusic = ResourceManager.LoadMusic
-M.LoadMusicAsync = ResourceManager.LoadMusicAsync
-
 M.LoadFX = ResourceManager.LoadFX
 M.LoadFXAsync = ResourceManager.LoadFXAsync
 
@@ -283,22 +277,7 @@ M.PostEffect = Renderer.PostEffect
 
 --------------------------------------------------------------------------------
 
-local AudioSystem = require("legacy.AudioSystem")
-
-M.PlaySound = AudioSystem.PlaySound
-M.StopSound = AudioSystem.StopSound
-M.PauseSound = AudioSystem.PauseSound
-M.ResumeSound = AudioSystem.ResumeSound
-M.GetSoundState = AudioSystem.GetSoundState
-
-M.PlayMusic = AudioSystem.PlayMusic
-M.StopMusic = AudioSystem.StopMusic
-M.PauseMusic = AudioSystem.PauseMusic
-M.ResumeMusic = AudioSystem.ResumeMusic
-M.GetMusicState = AudioSystem.GetMusicState
-
-M.SetSEVolume = AudioSystem.SetSEVolume
-M.SetBGMVolume = AudioSystem.SetBGMVolume
+M.Audio = require("lstg.Audio")
 
 --------------------------------------------------------------------------------
 

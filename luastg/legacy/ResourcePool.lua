@@ -272,21 +272,17 @@ end
 --- 从文件加载背景音乐
 ---@param music_name string
 ---@param path string
----@param loop_end number @循环区间结束位置，单位为秒
----@param loop_duration number @循环区间长度，单位为秒
----@param once_decode boolean?
+---@param loop_range lstg.Audio.LoopRange? @PCM 帧循环范围；省略时循环整个资源
 ---@return boolean
-function M:loadMusic(music_name, path, loop_end, loop_duration, once_decode)
+function M:loadMusic(music_name, path, loop_range)
 end
 
 --- 异步从文件加载背景音乐
 ---@param music_name string
 ---@param path string
----@param loop_end number
----@param loop_duration number
----@param once_decode boolean?
+---@param loop_range lstg.Audio.LoopRange?
 ---@return lstg.AsyncResourceJob
-function M:loadMusicAsync(music_name, path, loop_end, loop_duration, once_decode)
+function M:loadMusicAsync(music_name, path, loop_range)
 end
 
 --------------------------------------------------------------------------------
