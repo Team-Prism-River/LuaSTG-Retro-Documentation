@@ -11,11 +11,34 @@ local M = {}
 --- 窗口信息
 --- Window info
 
---- 获取当前窗口客户区尺寸（像素）  
----   
---- Get current client-area size (in pixels)  
+--- 获取当前窗口客户区的逻辑尺寸。
+---
+--- Get the current client-area size in logical units.
 ---@return lstg.Display.Size size
-function M:getClientAreaSize()
+function M:getSize()
+end
+
+--- 获取当前窗口客户区的像素尺寸。渲染后端使用这个尺寸。
+---
+--- Get the current client-area size in pixels. The renderer uses this size.
+---@return lstg.Display.Size size
+function M:getPixelSize()
+end
+
+---@param width integer
+---@param height integer
+---@return boolean success
+function M:setSize(width, height)
+end
+
+---@return lstg.Display.Point position
+function M:getPosition()
+end
+
+---@param x integer
+---@param y integer
+---@return boolean success
+function M:setPosition(x, y)
 end
 
 --- 获取当前窗口框体样式，初始值为 `lstg.Window.FrameStyle.normal`  
@@ -27,6 +50,15 @@ end
 ---@see lstg.Window.setWindowed
 ---@return lstg.Window.FrameStyle style
 function M:getStyle()
+end
+
+---@param style lstg.Window.FrameStyle
+---@return boolean success
+function M:setStyle(style)
+end
+
+---@return string title
+function M:getTitle()
 end
 
 ---@see lstg.Display.getDisplayScale
@@ -45,13 +77,36 @@ end
 function M:setTitle(text)
 end
 
+---@return boolean visible
+function M:isVisible()
+end
+
+---@param visible boolean
+---@return boolean success
+function M:setVisible(visible)
+end
+
+---@param enabled boolean
+---@return boolean success
+function M:setAlwaysOnTop(enabled)
+end
+
+---@return boolean success
+function M:raise()
+end
+
+---@param display lstg.Display?
+---@return boolean success
+function M:setCentered(display)
+end
+
 --- 进入窗口模式  
---- 参数 `width` 和 `height` 决定了窗口客户区的尺寸（像素）  
+--- 参数 `width` 和 `height` 决定窗口客户区的逻辑尺寸。
 --- 可选的参数 `style` 用于修改窗口框体样式  
 --- 可选的参数 `display` 用于指定窗口位于哪个显示器  
 ---   
 --- Enter windowed mode  
---- The parameter `width` and `height` specify the client-area size (in pixels)  
+--- The `width` and `height` parameters specify the client-area size in logical units.
 --- The optional parameter `style` is used to modify Window Decorations style  
 --- The optional parameter `display` is used to specify the Display
 --- in which the window is located  
@@ -59,6 +114,7 @@ end
 ---@param height number
 ---@param style lstg.Window.FrameStyle?
 ---@param display lstg.Display?
+---@return boolean success
 function M:setWindowed(width, height, style, display)
 end
 
@@ -69,11 +125,12 @@ end
 --- The optional parameter `display` is used to specify the Display
 --- in which the window is located  
 ---@param display lstg.Display?
+---@return boolean success
 function M:setFullscreen(display)
 end
 
 --------------------------------------------------------------------------------
---- cursor setting
+--- Cursor settings
 
 ---@param visible boolean
 function M:setCursorVisibility(visible)
@@ -83,17 +140,14 @@ end
 function M:getCursorVisibility()
 end
 
---[[
-
----@param shape lstg.Window.CursorShape
-function M:setCursorCursorShape(shape)
+---@param cursor lstg.Window.Cursor
+---@return boolean success
+function M:setCursor(cursor)
 end
 
----@return lstg.Window.CursorShape shape
-function M:getCursorCursorShape()
+---@return lstg.Window.Cursor cursor
+function M:getCursor()
 end
-
---]]
 
 --------------------------------------------------------------------------------
 --- 拓展
@@ -109,7 +163,7 @@ end
 --- ```lua
 --- local Window = require("lstg.Window")
 --- local main_window = Window.getMain()
---- local extension = main_window:queryInterface("lstg.Window.Windows11Extension")
+--- local extension = main_window:queryInterface("lstg.Window.TextInputExtension")
 --- if extension then
 ---     -- todo...
 --- end
@@ -219,28 +273,6 @@ end
 --- If `count` parameter not provided, 1 character is deleted by default  
 ---@param count integer?
 function TextInputExtension:backspace(count)
-end
-
---------------------------------------------------------------------------------
---- 拓展：Windows 11 相关拓展
---- Extension: Windows 11
-
----@class lstg.Window.Windows11Extension
-local Windows11Extension = {}
-
---- 通过该方法可以强制关闭 Windows 11 提供的窗口圆角样式  
----   
---- This method allow to force disable the window rounded corner style
---- provided by Windows 11  
----@param allow boolean
-function Windows11Extension:setWindowCornerPreference(allow)
-end
-
---- 在 Windows 11 上启用自动隐藏标题栏功能  
----   
---- Enable auto hide TitlBar on Windows 11  
----@param allow boolean
-function Windows11Extension:setTitleBarAutoHidePreference(allow)
 end
 
 --------------------------------------------------------------------------------

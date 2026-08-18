@@ -1,0 +1,33 @@
+-- Migration notes for the SDL3 input backend
+--
+-- Keyboard input now uses physical key locations:
+--   lstg.Input.Keyboard.isDown(lstg.Input.Key.left)
+--   lstg.Input.Keyboard.wasPressed(lstg.Input.Key.space)
+--   lstg.Input.Keyboard.wasReleased(lstg.Input.Key.escape)
+-- Key constants are stable strings, such as "left" and "space". They can be
+-- stored directly in configuration files. Numeric engine enum values are not
+-- part of the Lua API and are rejected by the keyboard functions.
+--
+-- Mouse buttons use lstg.Input.MouseButton. getPosition() reports logical
+-- window coordinates from the top-left corner. getCanvasPosition() applies the
+-- current stretch, aspect-ratio, or integer-scaling transform and reports
+-- coordinates from the bottom-left corner. Its third return value reports
+-- whether the cursor is inside the rendered canvas.
+--
+-- SDL-mapped controllers are returned by lstg.Input.Gamepad.getAll(). Raw
+-- devices without a mapping are returned by lstg.Input.Joystick.getAll().
+-- Device objects remain safe after disconnection: isConnected() returns false,
+-- state queries return neutral values, and rumble returns false.
+-- Keyboard and mouse gameplay queries also return neutral values while Dear
+-- ImGui requests capture; the engine keeps the underlying state intact.
+--
+-- Removed APIs:
+--   lstg.GetKeyState, lstg.GetLastKey, lstg.GetMouseState
+--   lstg.GetMousePosition, lstg.GetMouseWheelDelta
+--   lstg.Input.Keyboard.GetKeyState, lstg.Input.Mouse.GetKeyState
+--   dinput, xinput, lstg.DirectInput, lstg.XInputManager
+--
+-- Text entry remains separate from physical key input. Use
+-- lstg.Window.TextInputExtension for committed UTF-8 text and buffer editing.
+
+return {}

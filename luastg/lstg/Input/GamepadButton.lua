@@ -1,0 +1,31 @@
+---@enum lstg.Input.GamepadButton
+local GamepadButton = {
+    south = 0,
+    east = 1,
+    west = 2,
+    north = 3,
+    back = 4,
+    guide = 5,
+    start = 6,
+    left_stick = 7,
+    right_stick = 8,
+    left_shoulder = 9,
+    right_shoulder = 10,
+    dpad_up = 11,
+    dpad_down = 12,
+    dpad_left = 13,
+    dpad_right = 14,
+    misc1 = 15,
+    right_paddle1 = 16,
+    left_paddle1 = 17,
+    right_paddle2 = 18,
+    left_paddle2 = 19,
+    touchpad = 20,
+    misc2 = 21,
+    misc3 = 22,
+    misc4 = 23,
+    misc5 = 24,
+    misc6 = 25,
+}
+
+return GamepadButton

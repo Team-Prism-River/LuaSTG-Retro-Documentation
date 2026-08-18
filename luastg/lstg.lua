@@ -287,16 +287,7 @@ M.DiscordRPC = DiscordRPC
 
 --------------------------------------------------------------------------------
 
-local Input = require("legacy.Input")
-
-M.GetKeyState = Input.GetKeyState
-M.GetMousePosition = Input.GetMousePosition
-M.GetMouseState = Input.GetMouseState
-M.GetMouseWheelDelta = Input.GetMouseWheelDelta
----@diagnostic disable-next-line: deprecated
-M.GetLastKey = Input.GetLastKey
-
-M.Input = Input.Input
+M.Input = require("lstg.Input")
 
 --------------------------------------------------------------------------------
 

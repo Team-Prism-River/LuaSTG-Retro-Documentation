@@ -261,14 +261,12 @@ function M.getPrimary()
 end
 
 --- 查找离指定窗口最近的显示  
---- 如果查找失败，默认返回主显示  
 --- Find the display closest to the specified window  
---- If it fails, returns the primary display by default  
 ---   
 ---@see lstg.Display.getAll
 ---@see lstg.Display.getPrimary
 ---@param window lstg.Window
----@return lstg.Display monitor
+---@return lstg.Display display
 function M.getNearestFromWindow(window)
 end
 

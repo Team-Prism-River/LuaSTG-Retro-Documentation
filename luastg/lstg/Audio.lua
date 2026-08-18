@@ -8,9 +8,17 @@
 --- 音频资源是不可变对象。每次播放都会返回独立的语音句柄，因此同一个音效可以重叠播放。
 --- 音效在加载时解码，音乐使用异步流式播放。
 ---
+--- Audio resources are immutable objects. Each playback returns a separate audio handle, 
+--- so the same sound effect can be played back concurrently.
+--- 
 --- 引擎以 48 kHz、双声道、32 位浮点格式混音，并提供主音量、音效和音乐总线。
 --- 项目文件和资源包文件通过只读 VFS 交给 miniaudio。支持 WAV、FLAC 和 Ogg Vorbis，
 --- 不支持 MP3。播放设备不可用时，音频系统会进入静音模式并继续更新时间轴。
+--- 
+--- The engine mixes at 48 kHz in stereo, 32-bit floating-point format, and provides master volume, sound effects, and music buses.
+--- Project files and resource package files are delivered to miniaudio via a read-only VFS. WAV, FLAC, and Ogg Vorbis are supported,
+--- but MP3 is not supported. When the playback device is unavailable, the audio system enters mute mode and continues to update the timeline.
+--- 
 ---@class lstg.Audio
 local M = {}
 
