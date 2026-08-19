@@ -113,6 +113,12 @@
 --- Drawing options are supplied per call and are not stored on the font object.
 --- `lstg.SetImageScale` does not affect this API. Scale 1 uses the requested pixel size
 --- without an implicit 0.5 multiplier.
+--- 字体变体通过 `sources` 中明确的 `path` 和 `faceIndex` 选择。`FontCollection`、
+--- `FontStyle`、`FontWeight` 和 `FontWidth` 只用于 `TextLayout` 的字体族匹配。
+---
+--- Select font variants with an explicit `path` and `faceIndex` in `sources`.
+--- `FontCollection`, `FontStyle`, `FontWeight`, and `FontWidth` are used only by
+--- `TextLayout` family matching.
 ---
 --- 此 API 不处理双向文本、连字、复杂字形塑形、语言相关断行、字偶距或带样式文本片段。
 --- 需要这些功能时请使用 `lstg.TextLayout`。

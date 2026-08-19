@@ -1,6 +1,81 @@
 ---@diagnostic disable: missing-return, unused-local
 
 --------------------------------------------------------------------------------
+--- 字体选择类型
+--- Font selection types
+
+--- `FontStyle`、`FontWeight` 和 `FontWidth` 用于从字体族中选择字面。
+--- 这些值属于 `TextLayout` 字体匹配流程，不适用于 `DynamicFont`。
+---
+--- `FontStyle`, `FontWeight`, and `FontWidth` select a face from a font family.
+--- They belong to `TextLayout` font matching and do not apply to `DynamicFont`.
+
+---@enum lstg.FontStyle
+local FontStyle = {
+    normal = 0,
+    oblique = 1,
+    italic = 2,
+}
+
+---@enum lstg.FontWeight
+local FontWeight = {
+    thin = 100,
+    extra_light = 200,
+    light = 300,
+    normal = 400,
+    medium = 500,
+    semi_bold = 600,
+    bold = 700,
+    extra_bold = 800,
+    black = 900,
+}
+
+---@enum lstg.FontWidth
+local FontWidth = {
+    ultra_condensed = 1,
+    extra_condensed = 2,
+    condensed = 3,
+    semi_condensed = 4,
+    normal = 5,
+    semi_expanded = 6,
+    expanded = 7,
+    extra_expanded = 8,
+    ultra_expanded = 9,
+}
+
+--------------------------------------------------------------------------------
+--- 字体库
+--- Font collection
+
+--- 字体库储存一个或多个字体文件的信息，并合并属于同一字体族的字面。
+--- `TextLayout` 使用字体库按字体族、样式、字重和宽度选择字面。
+---
+--- A font collection stores information about one or more font files and groups faces
+--- from the same family. `TextLayout` uses it to match family, style, weight, and width.
+---@class lstg.FontCollection
+local FontCollection = {}
+
+--- 将字体文件注册到字体库中。调用 `build` 后更改才会生效。
+---
+--- Register a font file. Call `build` to apply the change.
+---@see lstg.FontCollection.build
+---@param path string
+---@return lstg.FontCollection? self
+function FontCollection:addFile(path)
+end
+
+--- 构建字体库。
+---
+--- Build the font collection.
+---@return lstg.FontCollection? self
+function FontCollection:build()
+end
+
+---@return lstg.FontCollection
+function FontCollection.create()
+end
+
+--------------------------------------------------------------------------------
 --- 类
 --- Class
 
@@ -90,7 +165,6 @@ end
 --- please refer to the example code for usage.
 --- 
 --- ```lua
---- local FontWeight = require("lstg.FontWeight")
 --- text_layout:setFontWeight(FontWeight.normal)
 --- ```
 ---@param font_weight lstg.FontWeight | integer
@@ -119,7 +193,6 @@ end
 --- Please use standard font style enumeration values; refer to the example code for usage guidance.
 --- 
 --- ```lua
---- local FontStyle = require("lstg.FontStyle")
 --- text_layout:setFontStyle(FontStyle.normal)
 --- ```
 ---@param font_style lstg.FontStyle
@@ -137,7 +210,6 @@ end
 --- Please use standard font width enumeration values; refer to the example code for usage guidance.
 --- 
 --- ```lua
---- local FontWidth = require("lstg.FontWidth")
 --- text_layout:setFontWidth(FontWidth.normal)
 --- ```
 ---@param font_width lstg.FontWidth
