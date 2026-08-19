@@ -1,6 +1,6 @@
 # LuaSTG Retro Documentation
 
-Documentation for the Lua API, implementation details, migration tutorials, etc. of the LuaSTG Retro engine.
+Documentation for the Lua API, implementation details, migration tutorials, etc. of the LuaSTG Retro.
 
 ---
 
