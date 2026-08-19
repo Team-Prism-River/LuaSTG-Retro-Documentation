@@ -44,7 +44,7 @@ end
 ---
 --- 其他类型的资源请使用 `removeByName`。
 --- 已由 Lua 持有的矢量字体对象在移除后仍可使用，但不能再按名称获取。
----@param resource lstg.ResourceTexture|lstg.ResourceSprite|lstg.ResourceSpriteSequence|lstg.VectorFont
+---@param resource lstg.ResourceTexture|lstg.ResourceSprite|lstg.ResourceSpriteSequence|lstg.DynamicFont
 function M:remove(resource)
 end
 
@@ -312,31 +312,31 @@ end
 --- 字体源按顺序提供字形回退。所有源都成功加载后，资源才会加入资源池。
 --- 参数无效时抛出 Lua 错误；文件读取或字体后端失败时返回 `nil, error`。
 ---@param font_name string
----@param descriptor lstg.VectorFontDescriptor
----@return lstg.VectorFont? font
+---@param descriptor lstg.DynamicFontDescriptor
+---@return lstg.DynamicFont? font
 ---@return string? error
-function M:loadVectorFont(font_name, descriptor)
+function M:loadDynamicFont(font_name, descriptor)
 end
 
 --- 异步加载矢量字体
 ---
---- 加载结果和错误通过异步资源任务报告。成功后可调用 `getVectorFont` 获取字体对象。
+--- 加载结果和错误通过异步资源任务报告。成功后可调用 `getDynamicFont` 获取字体对象。
 ---@param font_name string
----@param descriptor lstg.VectorFontDescriptor
+---@param descriptor lstg.DynamicFontDescriptor
 ---@return lstg.AsyncResourceJob
-function M:loadVectorFontAsync(font_name, descriptor)
+function M:loadDynamicFontAsync(font_name, descriptor)
 end
 
 --- 返回矢量字体资源，不存在时返回 nil
 ---@param font_name string
----@return lstg.VectorFont?
-function M:getVectorFont(font_name)
+---@return lstg.DynamicFont?
+function M:getDynamicFont(font_name)
 end
 
 --- 判断矢量字体资源是否存在
 ---@param font_name string
 ---@return boolean
-function M:hasVectorFont(font_name)
+function M:hasDynamicFont(font_name)
 end
 
 --------------------------------------------------------------------------------

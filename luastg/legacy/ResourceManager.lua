@@ -28,7 +28,7 @@ local M = {}
 -- lstg.LoadImage("main", "player", player_texture, 0, 0, 64, 64)
 --
 -- 矢量字体只通过资源池对象加载：
--- local menu_font, err = main:loadVectorFont("menu-font", {
+-- local menu_font, err = main:loadDynamicFont("menu-font", {
 --     pixelWidth = 0,
 --     pixelHeight = 32,
 --     sources = { { path = "assets/menu.ttf", faceIndex = 0 } },
