@@ -40,10 +40,11 @@ end
 function M:clear()
 end
 
---- 从资源池移除纹理、图片精灵或动画资源
+--- 从资源池移除纹理、图片精灵、动画或矢量字体资源
 ---
 --- 其他类型的资源请使用 `removeByName`。
----@param resource lstg.ResourceTexture|lstg.ResourceSprite|lstg.ResourceSpriteSequence
+--- 已由 Lua 持有的矢量字体对象在移除后仍可使用，但不能再按名称获取。
+---@param resource lstg.ResourceTexture|lstg.ResourceSprite|lstg.ResourceSpriteSequence|lstg.VectorFont
 function M:remove(resource)
 end
 
@@ -306,36 +307,36 @@ end
 function M:loadSpriteFontAsync(font_name, path, mipmaps)
 end
 
---- 从文件加载 TrueType 字体
+--- 加载矢量字体
+---
+--- 字体源按顺序提供字形回退。所有源都成功加载后，资源才会加入资源池。
+--- 参数无效时抛出 Lua 错误；文件读取或字体后端失败时返回 `nil, error`。
 ---@param font_name string
----@param path string
----@param width number
----@param height number
----@return boolean
-function M:loadTTF(font_name, path, width, height)
+---@param descriptor lstg.VectorFontDescriptor
+---@return lstg.VectorFont? font
+---@return string? error
+function M:loadVectorFont(font_name, descriptor)
 end
 
---- 异步从文件加载 TrueType 字体
+--- 异步加载矢量字体
+---
+--- 加载结果和错误通过异步资源任务报告。成功后可调用 `getVectorFont` 获取字体对象。
 ---@param font_name string
----@param path string
----@param width number
----@param height number
+---@param descriptor lstg.VectorFontDescriptor
 ---@return lstg.AsyncResourceJob
-function M:loadTTFAsync(font_name, path, width, height)
+function M:loadVectorFontAsync(font_name, descriptor)
 end
 
---- 加载 TrueType 字体组
+--- 返回矢量字体资源，不存在时返回 nil
 ---@param font_name string
----@param fonts lstg.TrueTypeFontInfo[]
+---@return lstg.VectorFont?
+function M:getVectorFont(font_name)
+end
+
+--- 判断矢量字体资源是否存在
+---@param font_name string
 ---@return boolean
-function M:loadTrueTypeFont(font_name, fonts)
-end
-
---- 异步加载 TrueType 字体组
----@param font_name string
----@param fonts lstg.TrueTypeFontInfo[]
----@return lstg.AsyncResourceJob
-function M:loadTrueTypeFontAsync(font_name, fonts)
+function M:hasVectorFont(font_name)
 end
 
 --------------------------------------------------------------------------------

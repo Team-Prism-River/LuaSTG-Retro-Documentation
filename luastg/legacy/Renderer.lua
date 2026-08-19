@@ -242,9 +242,6 @@ end
 -- 0x04 垂直居中
 -- 0x08 下对齐
 
--- 关于其他 flag：
--- 0x10 残废的自动换行，建议只用于中文文本，否则英文单词直接寄
-
 --- [受到 lstg.SetImageScale 影响]  
 --- 绘制图片字体  
 ---@param fntname string
@@ -254,21 +251,6 @@ end
 ---@param scale number
 ---@param align number
 function M.RenderText(fntname, text, x, y, scale, align)
-end
-
---- [受到 lstg.SetImageScale 影响]  
---- 注意，LuaSTG Plus、LuaSTG Ex Plus、LuaSTG Sub 的 RenderTTF 方法，scale 会自动乘以 0.5  
---- 绘制矢量字体  
----@param ttfname string
----@param text string
----@param left number
----@param right number
----@param bottom number
----@param top number
----@param align number
----@param color lstg.Color
----@param scale number
-function M.RenderTTF(ttfname, text, left, right, bottom, top, align, color, scale)
 end
 
 --------------------------------------------------------------------------------

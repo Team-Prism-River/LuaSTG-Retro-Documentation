@@ -225,12 +225,6 @@ M.LoadFont = ResourceManager.LoadFont
 M.LoadFontAsync = ResourceManager.LoadFontAsync
 M.SetFontState = ResourceManager.SetFontState
 
-M.LoadTTF = ResourceManager.LoadTTF
-M.LoadTTFAsync = ResourceManager.LoadTTFAsync
-M.LoadTrueTypeFont = ResourceManager.LoadTrueTypeFont
-M.LoadTrueTypeFontAsync = ResourceManager.LoadTrueTypeFontAsync
-M.CacheTTFString = ResourceManager.CacheTTFString
-
 M.LoadFX = ResourceManager.LoadFX
 M.LoadFXAsync = ResourceManager.LoadFXAsync
 
@@ -266,8 +260,6 @@ M.RenderTexture = Renderer.RenderTexture
 
 M.RenderText = Renderer.RenderText
 
-M.RenderTTF = Renderer.RenderTTF
-
 M.RenderModel = Renderer.RenderModel
 
 M.DrawCollider = Renderer.DrawCollider
@@ -277,7 +269,9 @@ M.PostEffect = Renderer.PostEffect
 
 --------------------------------------------------------------------------------
 
-M.Audio = require("lstg.Audio")
+local Audio = require("lstg.Audio")
+
+M.Audio = Audio
 
 --------------------------------------------------------------------------------
 
@@ -287,7 +281,9 @@ M.DiscordRPC = DiscordRPC
 
 --------------------------------------------------------------------------------
 
-M.Input = require("lstg.Input")
+local Input = require("lstg.Input")
+
+M.Input = Input
 
 --------------------------------------------------------------------------------
 

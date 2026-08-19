@@ -23,13 +23,17 @@ local M = {}
 -- lstg.ResourceManager.setLookupOrder({ main })
 --
 -- lstg.LoadTexture("main", "player", "assets/player.png", true)
--- lstg.LoadTTF("main", "menu-font", "assets/menu.ttf", 32, 32)
 --
 -- local player_texture = main:getTexture("player")
 -- lstg.LoadImage("main", "player", player_texture, 0, 0, 64, 64)
 --
--- 也可以使用资源池方法：
--- main:loadTTF("small-font", "assets/menu.ttf", 16, 16)
+-- 矢量字体只通过资源池对象加载：
+-- local menu_font, err = main:loadVectorFont("menu-font", {
+--     pixelWidth = 0,
+--     pixelHeight = 32,
+--     sources = { { path = "assets/menu.ttf", faceIndex = 0 } },
+-- })
+-- menu_font = assert(menu_font, err)
 
 --------------------------------------------------------------------------------
 --- 资源池管理
@@ -177,38 +181,6 @@ end
 ---@return lstg.AsyncResourceJob
 ---@overload fun(pool_name:string, font_name:string, path:string, texture_path:string, mipmaps:boolean?):lstg.AsyncResourceJob
 function M.LoadFontAsync(pool_name, font_name, path, mipmaps)
-end
-
----@param pool_name string
----@param font_name string
----@param path string
----@param width number
----@param height number
----@return boolean
-function M.LoadTTF(pool_name, font_name, path, width, height)
-end
-
----@param pool_name string
----@param font_name string
----@param path string
----@param width number
----@param height number
----@return lstg.AsyncResourceJob
-function M.LoadTTFAsync(pool_name, font_name, path, width, height)
-end
-
----@param pool_name string
----@param font_name string
----@param fonts lstg.TrueTypeFontInfo[]
----@return boolean
-function M.LoadTrueTypeFont(pool_name, font_name, fonts)
-end
-
----@param pool_name string
----@param font_name string
----@param fonts lstg.TrueTypeFontInfo[]
----@return lstg.AsyncResourceJob
-function M.LoadTrueTypeFontAsync(pool_name, font_name, fonts)
 end
 
 ---@param pool_name string
@@ -449,23 +421,11 @@ end
 --------------------------------------------------------------------------------
 --- 字体
 
----@class lstg.TrueTypeFontInfo
----@field source string?
----@field font_face integer?
----@field width number?
----@field height number?
-
 --- 更改 HGE 纹理字体渲染时使用的混合模式和顶点颜色
 ---@param font_name string
 ---@param blend_mode lstg.BlendMode
 ---@param color lstg.Color
 function M.SetFontState(font_name, blend_mode, color)
-end
-
---- 预加载指定字符串内所有字符的 TrueType 字形
----@param font_name string
----@param text string
-function M.CacheTTFString(font_name, text)
 end
 
 return M
