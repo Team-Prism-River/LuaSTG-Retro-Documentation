@@ -1,4 +1,12 @@
 # LuaSTG Retro update changelog
+* LuaSTG-Retro v0.0.3
+    * API
+        * API addition: `lstg.LoadDynamicFont` has been added, so vector fonts can also be loaded   through a global function.
+        * API addition: `lstg.ResourcePool:beginReload` and `lstg.ResourcePool:commitReload` have been added for resource pool hot reloading.
+    * Resource system
+        * Added Lua hot reloading for resource pools: `beginReload` returns a staging pool, and `commitReload` atomically swaps its contents into the target pool once every asynchronous load has finished.
+        * Committing a reload keeps the target pool's name and lookup order position, cancels its pending asynchronous loads, and keeps resource objects still held by Lua alive.
+        * Destroying a pool now also destroys the staging pools that target it.
 
 * LuaSTG-Retro v0.0.2 (pre-release)
     * API

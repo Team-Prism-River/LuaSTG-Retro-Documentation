@@ -27,13 +27,16 @@ local M = {}
 -- local player_texture = main:getTexture("player")
 -- lstg.LoadImage("main", "player", player_texture, 0, 0, 64, 64)
 --
--- 矢量字体只通过资源池对象加载：
+-- 矢量字体可以通过资源池对象加载，也可以通过全局加载函数加载：
 -- local menu_font, err = main:loadDynamicFont("menu-font", {
 --     pixelWidth = 0,
 --     pixelHeight = 32,
 --     sources = { { path = "assets/menu.ttf", faceIndex = 0 } },
 -- })
 -- menu_font = assert(menu_font, err)
+--
+-- 异步加载矢量字体、按名称获取矢量字体仍然只能通过资源池对象完成，
+-- 参见 lstg.ResourcePool:loadDynamicFontAsync 和 lstg.ResourcePool:getDynamicFont。
 
 --------------------------------------------------------------------------------
 --- 资源池管理
@@ -49,6 +52,9 @@ end
 -- 以下 API 的第一个参数为目标资源池名称。
 -- 指定的资源池不存在时，引擎会抛出
 -- "specified resource pool '<name>' was not found" 错误。
+--
+-- 第一个参数也可以直接传入 lstg.ResourcePool 对象，此时不执行名称查找。
+-- 热重载使用的暂存资源池没有稳定的名称，请优先传入资源池对象。
 
 ---@param pool_name string
 ---@param texture_name string
@@ -183,6 +189,22 @@ end
 function M.LoadFontAsync(pool_name, font_name, path, mipmaps)
 end
 
+--- 加载矢量字体
+---
+--- 与 `lstg.ResourcePool:loadDynamicFont` 行为一致：
+--- 字体源按顺序提供字形回退，所有源都成功加载后资源才会加入资源池。
+--- 参数无效时抛出 Lua 错误；文件读取或字体后端失败时返回 `nil, error`。
+---
+--- 没有对应的全局异步版本，异步加载请使用
+--- `lstg.ResourcePool:loadDynamicFontAsync`。
+---@param pool_name string|lstg.ResourcePool
+---@param font_name string
+---@param descriptor lstg.DynamicFontDescriptor
+---@return lstg.DynamicFont? font
+---@return string? error
+function M.LoadDynamicFont(pool_name, font_name, descriptor)
+end
+
 ---@param pool_name string
 ---@param effect_name string
 ---@param path string
@@ -243,6 +265,8 @@ end
 ---
 --- 销毁时会取消该资源池尚未完成的异步加载任务，并从查找顺序中移除。
 --- 已经由 Lua 或其他引擎对象持有的资源对象仍然有效，但不能再通过资源池查找。
+--- 由 `lstg.ResourcePool:beginReload` 创建、且以该资源池为目标的暂存资源池
+--- 会一并销毁。
 ---@param pool lstg.ResourcePool
 function ResourceManager.destroyPool(pool)
 end
