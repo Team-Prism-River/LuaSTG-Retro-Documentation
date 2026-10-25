@@ -1,6 +1,7 @@
 # LuaSTG Retro update changelog
 * LuaSTG-Retro v0.0.3
     * API
+        * API addition: `lstg.getSystemInfo()` returns CPU, physical memory, and graphics device information.
         * API addition: `lstg.LoadDynamicFont` has been added, so vector fonts can also be loaded   through a global function.
         * API addition: `lstg.ResourcePool:beginReload` and `lstg.ResourcePool:commitReload` have been added for resource pool hot reloading.
     * Resource system

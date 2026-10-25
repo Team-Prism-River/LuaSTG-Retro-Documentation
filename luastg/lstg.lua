@@ -295,6 +295,12 @@ M.RestartWithCommandLineArguments = Platform.RestartWithCommandLineArguments
 
 --------------------------------------------------------------------------------
 
+local SystemInfo = require("legacy.SystemInfo")
+
+M.getSystemInfo = SystemInfo.getSystemInfo
+
+--------------------------------------------------------------------------------
+
 local Rand = require("legacy.Rand")
 
 M.Rand = Rand.Rand
