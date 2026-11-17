@@ -1,0 +1,145 @@
+---@diagnostic disable: unused-local
+
+---@class imgui.ImGuiStyle.Colors
+---@field [integer] imgui.ImVec4
+
+--- 样式字段中的向量和颜色读取为副本。修改后需将整个向量写回。
+--- `Colors` 使用 `imgui.ImGuiCol` 的从 0 开始的索引；不能替换整个 `Colors` 对象。
+--- Vector and color getters return copies. Assign the whole vector after editing it.
+--- Assign `Colors[index]` using zero-based `imgui.ImGuiCol` indices; the whole `Colors` object cannot be replaced.
+---@class imgui.ImGuiStyle
+---@field FontSizeBase number
+---@field FontScaleMain number
+---@field FontScaleDpi number
+---@field Alpha number
+---@field DisabledAlpha number
+---@field WindowPadding imgui.ImVec2
+---@field WindowRounding number
+---@field WindowBorderSize number
+---@field WindowBorderHoverPadding number
+---@field WindowMinSize imgui.ImVec2
+---@field WindowTitleAlign imgui.ImVec2
+---@field WindowMenuButtonPosition integer
+---@field ChildRounding number
+---@field ChildBorderSize number
+---@field PopupRounding number
+---@field PopupBorderSize number
+---@field FramePadding imgui.ImVec2
+---@field FrameRounding number
+---@field FrameBorderSize number
+---@field ItemSpacing imgui.ImVec2
+---@field ItemInnerSpacing imgui.ImVec2
+---@field CellPadding imgui.ImVec2
+---@field TouchExtraPadding imgui.ImVec2
+---@field IndentSpacing number
+---@field ColumnsMinSpacing number
+---@field ScrollbarSize number
+---@field ScrollbarRounding number
+---@field ScrollbarPadding number
+---@field GrabMinSize number
+---@field GrabRounding number
+---@field LogSliderDeadzone number
+---@field ImageBorderSize number
+---@field TabRounding number
+---@field TabBorderSize number
+---@field TabMinWidthBase number
+---@field TabMinWidthShrink number
+---@field TabCloseButtonMinWidthSelected number
+---@field TabCloseButtonMinWidthUnselected number
+---@field TabBarBorderSize number
+---@field TabBarOverlineSize number
+---@field TableAngledHeadersAngle number
+---@field TableAngledHeadersTextAlign imgui.ImVec2
+---@field TreeLinesFlags integer
+---@field TreeLinesSize number
+---@field TreeLinesRounding number
+---@field DragDropTargetRounding number
+---@field DragDropTargetBorderSize number
+---@field DragDropTargetPadding number
+---@field ColorButtonPosition integer
+---@field ButtonTextAlign imgui.ImVec2
+---@field SelectableTextAlign imgui.ImVec2
+---@field SeparatorTextBorderSize number
+---@field SeparatorTextAlign imgui.ImVec2
+---@field SeparatorTextPadding imgui.ImVec2
+---@field DisplayWindowPadding imgui.ImVec2
+---@field DisplaySafeAreaPadding imgui.ImVec2
+---@field MouseCursorScale number
+---@field AntiAliasedLines boolean
+---@field AntiAliasedLinesUseTex boolean
+---@field AntiAliasedFill boolean
+---@field CurveTessellationTol number
+---@field CircleTessellationMaxError number
+---@field ColorsText imgui.ImVec4
+---@field ColorsTextDisabled imgui.ImVec4
+---@field ColorsWindowBg imgui.ImVec4
+---@field ColorsChildBg imgui.ImVec4
+---@field ColorsPopupBg imgui.ImVec4
+---@field ColorsBorder imgui.ImVec4
+---@field ColorsBorderShadow imgui.ImVec4
+---@field ColorsFrameBg imgui.ImVec4
+---@field ColorsFrameBgHovered imgui.ImVec4
+---@field ColorsFrameBgActive imgui.ImVec4
+---@field ColorsTitleBg imgui.ImVec4
+---@field ColorsTitleBgActive imgui.ImVec4
+---@field ColorsTitleBgCollapsed imgui.ImVec4
+---@field ColorsMenuBarBg imgui.ImVec4
+---@field ColorsScrollbarBg imgui.ImVec4
+---@field ColorsScrollbarGrab imgui.ImVec4
+---@field ColorsScrollbarGrabHovered imgui.ImVec4
+---@field ColorsScrollbarGrabActive imgui.ImVec4
+---@field ColorsCheckMark imgui.ImVec4
+---@field ColorsSliderGrab imgui.ImVec4
+---@field ColorsSliderGrabActive imgui.ImVec4
+---@field ColorsButton imgui.ImVec4
+---@field ColorsButtonHovered imgui.ImVec4
+---@field ColorsButtonActive imgui.ImVec4
+---@field ColorsHeader imgui.ImVec4
+---@field ColorsHeaderHovered imgui.ImVec4
+---@field ColorsHeaderActive imgui.ImVec4
+---@field ColorsSeparator imgui.ImVec4
+---@field ColorsSeparatorHovered imgui.ImVec4
+---@field ColorsSeparatorActive imgui.ImVec4
+---@field ColorsResizeGrip imgui.ImVec4
+---@field ColorsResizeGripHovered imgui.ImVec4
+---@field ColorsResizeGripActive imgui.ImVec4
+---@field ColorsInputTextCursor imgui.ImVec4
+---@field ColorsTabHovered imgui.ImVec4
+---@field ColorsTab imgui.ImVec4
+---@field ColorsTabSelected imgui.ImVec4
+---@field ColorsTabSelectedOverline imgui.ImVec4
+---@field ColorsTabDimmed imgui.ImVec4
+---@field ColorsTabDimmedSelected imgui.ImVec4
+---@field ColorsTabDimmedSelectedOverline imgui.ImVec4
+---@field ColorsPlotLines imgui.ImVec4
+---@field ColorsPlotLinesHovered imgui.ImVec4
+---@field ColorsPlotHistogram imgui.ImVec4
+---@field ColorsPlotHistogramHovered imgui.ImVec4
+---@field ColorsTableHeaderBg imgui.ImVec4
+---@field ColorsTableBorderStrong imgui.ImVec4
+---@field ColorsTableBorderLight imgui.ImVec4
+---@field ColorsTableRowBg imgui.ImVec4
+---@field ColorsTableRowBgAlt imgui.ImVec4
+---@field ColorsTextLink imgui.ImVec4
+---@field ColorsTextSelectedBg imgui.ImVec4
+---@field ColorsTreeLines imgui.ImVec4
+---@field ColorsDragDropTarget imgui.ImVec4
+---@field ColorsNavCursor imgui.ImVec4
+---@field ColorsNavWindowingHighlight imgui.ImVec4
+---@field ColorsNavWindowingDimBg imgui.ImVec4
+---@field ColorsModalWindowDimBg imgui.ImVec4
+---@field HoverStationaryDelay number
+---@field HoverDelayShort number
+---@field HoverDelayNormal number
+---@field HoverFlagsForTooltipMouse integer
+---@field HoverFlagsForTooltipNav integer
+---@field Colors imgui.ImGuiStyle.Colors
+local M = {}
+
+--- 按比例缩放尺寸字段。字体缩放由 `FontScaleMain` 和 `FontScaleDpi` 控制。
+--- Scale size fields. Use `FontScaleMain` and `FontScaleDpi` for font scaling.
+---@param scale_factor number
+function M:ScaleAllSizes(scale_factor)
+end
+
+return M
