@@ -1,33 +1,73 @@
--- Migration notes for the SDL3 input backend
+-- Migration notes for SDL3 keyboard, mouse, and controller input
 --
--- Keyboard input now uses physical key locations:
+-- Backend selection
+-- Keyboard and mouse input use SDL3 on every build. Controllers use GameInput
+-- when the Microsoft.GameInput CMake target exists, including Windows runtime
+-- builds. Other builds use SDL3 controllers. Both expose lstg.Input.
+-- See migration/GameInput.lua for GameInput device mapping and deployment.
+--
+-- Keyboard
+-- Keyboard input uses physical key locations.
 --   lstg.Input.Keyboard.isDown(lstg.Input.Key.left)
 --   lstg.Input.Keyboard.wasPressed(lstg.Input.Key.space)
 --   lstg.Input.Keyboard.wasReleased(lstg.Input.Key.escape)
--- Key constants are stable strings, such as "left" and "space". They can be
--- stored directly in configuration files. Numeric engine enum values are not
--- part of the Lua API and are rejected by the keyboard functions.
+-- Key constants are stable strings, such as "left" and "space", and can be
+-- stored directly in configuration files. Use these names for keyboard queries.
+-- Unrecognized names and numeric key codes raise a Lua error.
+-- wasPressed and wasReleased report transitions during the current frame.
+-- Both may be true when a key is pressed and released in one frame.
+-- Keyboard auto-repeat does not generate additional presses.
 --
+-- Mouse
 -- Mouse buttons use lstg.Input.MouseButton. getPosition() reports logical
 -- window coordinates from the top-left corner. getCanvasPosition() applies the
 -- current stretch, aspect-ratio, or integer-scaling transform and reports
 -- coordinates from the bottom-left corner. Its third return value reports
--- whether the cursor is inside the rendered canvas.
+-- whether the cursor is inside the rendered canvas. Coordinates outside the
+-- canvas are returned without clamping.
+-- getMovement() and getWheel() return horizontal and vertical values accumulated
+-- during the current frame. Wheel values can be fractional, and flipped SDL
+-- wheel events have their direction corrected before accumulation.
+-- getState() returns x, y, delta_x, delta_y, wheel_x, and wheel_y.
 --
--- SDL-mapped controllers are returned by lstg.Input.Gamepad.getAll(). Raw
--- devices without a mapping are returned by lstg.Input.Joystick.getAll().
--- Device objects remain safe after disconnection: isConnected() returns false,
--- state queries return neutral values, and rumble returns false.
--- Keyboard and mouse gameplay queries also return neutral values while Dear
--- ImGui requests capture; the engine keeps the underlying state intact.
+-- Capture and focus
+-- Dear ImGui keyboard capture makes Keyboard queries return false. Mouse
+-- capture makes Mouse button queries return false and movement and wheel values
+-- return zero. Window and canvas coordinates remain available during capture.
+-- The engine keeps the underlying state while capture is active.
+-- Losing window focus releases held keyboard and mouse buttons and clears
+-- pending mouse movement and wheel input.
 --
--- Removed APIs:
+-- SDL3 controllers
+-- With the SDL3 controller backend, devices with an SDL gamepad mapping are
+-- returned by lstg.Input.Gamepad.getAll(). Raw devices without a mapping are
+-- returned by lstg.Input.Joystick.getAll(). Each list is a 1-based array sorted
+-- by instance ID. Mapping changes can move a device between these lists.
+-- Gamepad buttons and axes use lstg.Input.GamepadButton and GamepadAxis.
+-- Stick axes use [-1, 1], with positive X right and positive Y down. Triggers
+-- use [0, 1]. The engine applies no dead zone.
+-- Joystick button, axis, and hat indices start at 1. Hat diagonals combine
+-- lstg.Input.JoystickHat values as a bit mask.
+-- SDL3 player indices are queried and assigned through SDL_GetGamepadPlayerIndex
+-- and SDL_SetGamepadPlayerIndex. Use -1 to clear an assignment.
+-- Gamepad:rumble(low_frequency, high_frequency, duration_ms) clamps finite
+-- magnitudes to [0, 1] and accepts an integer duration in [0, 4294967295] ms.
+-- Unsupported rumble and disconnected devices return false.
+--
+-- Device lifetime
+-- Treat getId() as an opaque connection ID and re-enumerate after reconnection.
+-- Objects with the same device type and ID compare equal with ==.
+-- Disconnected objects return false for connection and button queries, an empty
+-- name, zero axes and counts, a centered hat, and a player index of -1.
+-- Setting the player index and starting rumble return false after disconnection.
+--
+-- Removed APIs
 --   lstg.GetKeyState, lstg.GetLastKey, lstg.GetMouseState
 --   lstg.GetMousePosition, lstg.GetMouseWheelDelta
 --   lstg.Input.Keyboard.GetKeyState, lstg.Input.Mouse.GetKeyState
 --   dinput, xinput, lstg.DirectInput, lstg.XInputManager
 --
--- Text entry remains separate from physical key input. Use
--- lstg.Window.TextInputExtension for committed UTF-8 text and buffer editing.
+-- Text entry uses lstg.Window.TextInputExtension for committed UTF-8 text and
+-- buffer editing.
 
 return {}

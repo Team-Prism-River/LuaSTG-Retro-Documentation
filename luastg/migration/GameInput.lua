@@ -1,0 +1,62 @@
+-- Migration notes for the GameInput controller backend
+--
+-- Build and deployment
+-- Windows runtime builds import Microsoft.GameInput 4.1.313 and use the
+-- GameInput v4 API for controllers. The input-system build selects this backend
+-- when the Microsoft.GameInput CMake target exists. Keyboard and mouse input
+-- continue through SDL3, as described in migration/SDL3Input.lua.
+-- The current package import links native/lib/x64/GameInput.lib. The Windows
+-- post-build step copies GameInputRedist.dll and GameInputRawInputProxy.exe
+-- beside the executable and into the build's bin directory. Include both files
+-- when distributing the engine, along with LICENSE.txt and NOTICE.txt from
+-- licenses/GameInput. GameInput initialization errors abort input initialization.
+--
+-- Lua API and device discovery
+-- Use lstg.Input.Gamepad and lstg.Input.Joystick with this backend.
+-- Gamepad.getAll() returns devices supporting GameInputKindGamepad.
+-- Joystick.getAll() returns other controllers supporting GameInputKindController.
+-- A device supporting both kinds appears in the gamepad list.
+-- Each list is a 1-based array sorted by instance ID. GameInput connection
+-- callbacks are applied during the engine's input update.
+-- IDs are engine-assigned connection IDs. Re-enumerate after reconnection.
+-- Objects with the same device type and ID compare equal with ==.
+--
+-- Gamepad buttons
+-- lstg.Input.GamepadButton maps south/east/west/north to A/B/X/Y, back/start to
+-- View/Menu, left_stick/right_stick to thumbstick clicks, and left_shoulder and
+-- right_shoulder to shoulder buttons. D-pad directions and all four paddle
+-- constants use the corresponding GameInput buttons.
+-- guide reads the system Guide button and misc1 reads Share when the device
+-- exposes system buttons. touchpad and misc2 through misc6 always return false.
+-- isDown() reports the held state. wasPressed() and wasReleased() report
+-- transitions during the current frame. The engine walks available GameInput
+-- reading history to retain presses and releases between updates, so both edge
+-- queries may be true in one frame. Initial readings seed the held state.
+--
+-- Axes and raw controllers
+-- Gamepad stick axes use [-1, 1], with positive X right and positive Y down.
+-- Trigger axes use [0, 1]. The engine applies no dead zone.
+-- Joystick button, axis, and hat indices start at 1. Raw controller axes are
+-- converted from GameInput's [0, 1] range to [-1, 1]. Controller switches are
+-- exposed as hats, and diagonals combine lstg.Input.JoystickHat bit flags.
+--
+-- Player index
+-- getPlayerIndex() starts with the device's XInput index when available, or -1.
+-- setPlayerIndex() stores an engine-side assignment for the current connection.
+-- It accepts indices in [-1, 2147483647], with -1 clearing the assignment.
+--
+-- Rumble
+-- Gamepad:rumble(low_frequency, high_frequency, duration_ms) controls the low
+-- and high frequency motors. Magnitudes must be finite and are clamped to [0, 1].
+-- Duration must be an integer in [0, 4294967295] milliseconds. Invalid arguments
+-- raise a Lua error. A duration of 0 or two zero magnitudes stops the effect.
+-- A new request replaces the previous effect, and the engine stops it on the
+-- first input update at or after its deadline. The call returns false if the
+-- device is disconnected or supports neither low nor high frequency rumble.
+--
+-- Disconnection
+-- Disconnected objects return false for connection and button queries, an empty
+-- name, zero axes and counts, a centered hat, and a player index of -1.
+-- Setting the player index and starting rumble return false after disconnection.
+
+return {}

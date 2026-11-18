@@ -1,3 +1,6 @@
+---Keyboard and mouse input use SDL3. Controllers use the backend selected at build time.
+---Windows runtime builds use GameInput. Builds without the Microsoft.GameInput target
+---use SDL3 controllers. Both backends expose the same `lstg.Input` Lua API.
 ---@class lstg.Input
 local M = {}
 
